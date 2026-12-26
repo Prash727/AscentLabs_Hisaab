@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hisaab: split expenses, settle up</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Hisaab <span lang="hi">हिसाब</span></h1>
+  <p>Note who paid. See the fewest payments that square everyone up.</p>
+  <nav id="groups" aria-label="Groups"></nav>
+  <form id="groupForm" class="row">
+    <input name="name" placeholder="New group, e.g. Goa trip" aria-label="New group name" maxlength="40" required>
+    <button>Add group</button>
+  </form>
+</header>
+
+<p id="notice" role="alert" hidden></p>
+<p id="empty">Add a group to begin, such as a trip or your flat.</p>
+
+<main id="app" hidden>
+  <section id="settle" aria-live="polite">
+    <h2>Settle up</h2>
+    <ul id="transfers"></ul>
+    <h3>Balances</h3>
+    <ul id="balances"></ul>
+    <button id="copy" type="button">Copy summary</button>
+  </section>
+
+  <section>
+    <h2>People</h2>
+    <ul id="people" class="chips"></ul>
+    <form id="personForm" class="row">
+      <input name="name" placeholder="Name" aria-label="Person's name" maxlength="30" required>
+      <button>Add person</button>
+    </form>
+
+    <h2 id="formTitle">Add expense</h2>
+    <form id="expenseForm">
+      <label>What for <input name="desc" maxlength="60" required></label>
+      <label>Amount (₹) <input name="amount" type="number" min="0.01" max="10000000" step="0.01" inputmode="decimal" required></label>
+      <label>Paid by <select name="payer" required></select></label>
+      <fieldset><legend>Split equally between</legend><div id="split"></div></fieldset>
+      <div class="row"><button id="save">Add expense</button><button type="button" id="cancel" hidden>Cancel</button></div>
+    </form>
+  </section>
+
+  <section id="ledger">
+    <h2>Expenses</h2>
+    <ul id="expenses"></ul>
+    <button type="button" id="deleteGroup">Delete this group</button>
+  </section>
+</main>
+
+<script src="js/settle.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
