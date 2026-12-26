@@ -8,7 +8,7 @@ Split shared expenses and settle up in as few payments as possible.
 - Copy the settle-up summary to share it
 
 ## Run it
-Open `index.html` in a browser. No build or install step.
+Open `[index.html](https://prash727.github.io/AscentLabs_Hisaab/)` in a browser. No build or install step.
 Tests (needs Node.js): `node test.js`
 
 ## Sample output
